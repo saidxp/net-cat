@@ -15,6 +15,7 @@ import (
 func Handleconection(client net.Conn, auth *helpers.Authentication, limiteure chan struct{}, logfile *os.File) {
 	defer client.Close()
 	con := bufio.NewReader(client)
+
 	s, err := os.ReadFile("file.txt")
 	if err != nil {
 		fmt.Println("Error to Read data")
@@ -115,7 +116,7 @@ func Handleconection(client net.Conn, auth *helpers.Authentication, limiteure ch
 			t := time.Now().Format("[2006-01-02 15:04:05]")
 			ffff := fmt.Sprintf("info : The user %s is log out successfuly AT : %s", name, t)
 			logfile.WriteString(ffff + "\n")
-			
+
 			delete(auth.Con[gg], name)
 			// TODO: send message to all client if the client it's left the chatroom!
 			break

@@ -1,8 +1,8 @@
 package helpers
 
 import (
-	"unicode"
 	"os"
+	"unicode"
 )
 
 func Check(str string) bool {
@@ -28,6 +28,7 @@ func CheckMessage(s string) bool {
 				for i < len(s) && (unicode.IsDigit(rune(s[i])) || s[i] == ';') {
 					i++
 				}
+
 				if i < len(s) && unicode.IsLetter(rune(s[i])) {
 					return false
 				}

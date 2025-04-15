@@ -19,5 +19,5 @@ type Link struct {
 type Message struct {
 	Login   string
 	Content string
-	Groube string
+	Groube  string
 }

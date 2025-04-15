@@ -10,7 +10,7 @@ import (
 )
 
 func main() {
-	
+
 	port := "8989"
 	if len(os.Args) > 2 {
 		fmt.Println("[USAGE]: ./TCPChat $port")
@@ -41,7 +41,7 @@ func main() {
 	}
 	filelog.WriteString("Server is starting..." + "\n")
 	fmt.Println("Listening on the port", ":"+port)
-	
+
 	go connection.Server(Auth)
 	for {
 		accept, err := socket.Accept()
